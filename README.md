@@ -1,8 +1,10 @@
 # hi-phi
 
-Site GitHub URL: https://cameronroytaylor.github.io/hi-phi/
+Official website: [https://hiphilab.org/](https://hiphilab.org/)
 
-Site Official URL: https://hiphilab.org
+Repository: [hiphilab/hi-phi](https://github.com/hiphilab/hi-phi)
+
+GitHub Pages address: [https://hiphilab.github.io/hi-phi/](https://hiphilab.github.io/hi-phi/) (redirects to the official website).
 
 ## Local development
 
@@ -66,4 +68,19 @@ Edit [`_data/people.yml`](_data/people.yml): add a new entry under the appropria
 
 ## Deploy
 
-Push to `master` on GitHub. Pages builds Jekyll automatically; no separate build step is required.
+Push to `master` in [hiphilab/hi-phi](https://github.com/hiphilab/hi-phi). GitHub Pages builds Jekyll from the repository root (`/`) automatically; no separate build step is required.
+
+Hosting configuration:
+
+- [`CNAME`](CNAME) contains `hiphilab.org`.
+- [`_config.yml`](_config.yml) uses `url: "https://hiphilab.org"` and an empty `baseurl`.
+- In Cloudflare, the `www` CNAME points to `hiphilab.github.io`.
+- GitHub Pages redirects `www.hiphilab.org` to `https://hiphilab.org/`, with HTTPS enforced.
+
+### Existing local clones
+
+Update the origin URL after the repository transfer:
+
+```bash
+git remote set-url origin https://github.com/hiphilab/hi-phi.git
+```

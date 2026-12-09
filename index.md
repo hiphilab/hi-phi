@@ -7,8 +7,8 @@ nav_active: home
 og:
   title: Hi-PHI Lab
   description: The High-Performance Human Interfacing Laboratory develops transformative human interfacing technologies to enable a new era of human health.
-  image: https://cameronroytaylor.github.io/hi-phi/assets/logos/hiphi_logo_white_on_carolina_blue_with_name.jpg
-  url: https://cameronroytaylor.github.io/hi-phi/
+  image: https://hiphilab.org/assets/logos/hiphi_logo_white_on_carolina_blue_with_name.jpg
+  url: https://hiphilab.org/
   type: website
 ---
 
