@@ -47,7 +47,9 @@ publications_by_year:
           - { name: "Rickard Brånemark" }
           - { name: "Matthew J. Carty" }
           - { name: "Hugh M. Herr" }
-        venue: "Nature Sensors (In Press)"
+        venue: "Nature Sensors"
+        doi: "10.1038/s44460-026-00157-6"
+        download_type: preprint
         abstract: "Magnetomicrometry provides more accurate and more responsive neuroprosthetic control compared to both surface and implanted electromyography."
         pdf: "https://www.medrxiv.org/content/medrxiv/early/2025/11/22/2025.11.17.25340274.full.pdf"
       - title: "Displacement-enforced mode transitions in rotary metamorphic flexure bearings"
@@ -57,7 +59,8 @@ publications_by_year:
           - { name: "Will Flanagan" }
           - { name: "Jonathan B. Hopkins" }
           - { name: "Tyler R. Clites" }
-        venue: "Mechanism and Machine Theory (In Press)"
+        venue: "Mechanism and Machine Theory"
+        doi: "10.1016/j.mechmachtheory.2026.106649"
         abstract: "Rotary metamorphic flexure bearings extend rotational compliant mechanism benefits with a conventional bearing angular range of motion."
         pdf: "assets/publications/rotary_metamorphic_flexure_bearings.pdf"
       - title: "An experiment in helping students to collaboratively engineer with AI"
@@ -65,8 +68,21 @@ publications_by_year:
           - { name: "Mike Wilkins" }
           - { name: "Cameron R. Taylor", highlight: true }
         venue: "ASEE Annual Conference & Exposition"
+        doi: "10.18260/1-2--60456"
+        proceedings: true
+        download_type: page
         abstract: "Engineering students should be empowered to collaborate with GenAI while maintaining agency and mastery over their work."
         pdf: "https://nemo.asee.org/public/conferences/374/papers/53953/view"
+      - title: "Discrete Approximation of Permanent Magnet Arrays for Mechatronic Applications"
+        authors:
+          - { name: "He Kai Lim" }
+          - { name: "Will Flanagan" }
+          - { name: "Cameron R. Taylor", highlight: true }
+          - { name: "Tyler R. Clites" }
+        venue: "IEEE/ASME Transactions on Mechatronics"
+        doi: "10.1109/TMECH.2025.3620025"
+        abstract: "You can now build custom magnetic fields like you're building with LEGOs."
+        pdf: "assets/publications/discrete_magnetic_approximation.pdf"
       - title: "A critical orientation on muscle marker placement: Multiple angles to consider"
         authors:
           - { name: "Cameron R. Taylor", highlight: true }
@@ -75,6 +91,7 @@ publications_by_year:
           - { name: "Richard L. Marsh" }
           - { name: "Thomas J. Roberts" }
         venue: "Journal of Biomechanics"
+        doi: "10.1016/j.jbiomech.2025.113137"
         abstract: "When fascicles shorten, some points in a muscle actually get farther apart."
         pdf: "assets/publications/muscle_marker_placement.pdf"
       - title: "MRI Safety Considerations for Permanent Magnet Implants in Muscle"
@@ -92,6 +109,7 @@ publications_by_year:
           - { name: "Christopher C. Shallal" }
           - { name: "Hugh M. Herr" }
         venue: "Journal of Magnetic Resonance Imaging"
+        doi: "10.1002/jmri.70126"
         abstract: "Patients with the magnetic implants that were tested in this study can safely receive MR imaging up to 1.5 T."
         pdf: "assets/publications/mri_safety_magnetic_implants.pdf"
   - year: 2025
@@ -105,6 +123,7 @@ publications_by_year:
           - { name: "Jonathan B. Hopkins" }
           - { name: "Tyler R. Clites" }
         venue: "ASME Journal of Mechanical Design"
+        doi: "10.1115/1.4068296"
         abstract: "Metamorphic flexure bearings extend compliant mechanism benefits with a conventional bearing range of motion."
         pdf: "assets/publications/metamorphic_flexure_bearings.pdf"
       - title: "Design of a controllable axial-flux Halbach array for magnetic suspension tasks"
@@ -114,17 +133,9 @@ publications_by_year:
           - { name: "Cameron R. Taylor", highlight: true }
           - { name: "Tyler R. Clites" }
         venue: "IEEE Access"
+        doi: "10.1109/ACCESS.2025.3580352"
         abstract: "Rotating one one-sided magnetic ring inside another allows you to control the amount of magnetic force you exert from a distance."
         pdf: "assets/publications/axial_flux_halbach_array.pdf"
-      - title: "Discrete Approximation of Permanent Magnet Arrays for Mechatronic Applications"
-        authors: 
-          - { name: "He Kai Lim" }
-          - { name: "Will Flanagan" }
-          - { name: "Cameron R. Taylor", highlight: true }
-          - { name: "Tyler R. Clites" }
-        venue: "IEEE/ASME Transactions on Mechatronics"
-        abstract: "You can now build custom magnetic fields like you're building with LEGOs."
-        pdf: "assets/publications/discrete_magnetic_approximation.pdf"
   - year: 2024
     papers:
       - title: "Mechanoneural interfaces for bionic integration"
@@ -134,10 +145,9 @@ publications_by_year:
           - { name: "Cameron R. Taylor", highlight: true }
           - { name: "Hugh M. Herr" }
         venue: "Nature Reviews Bioengineering"
+        doi: "10.1038/s44222-024-00151-y"
         abstract: "Surgical engineering enables us to provide improved interfaces to the human body."
         pdf: "https://dam-prod2.media.mit.edu/x/2024/03/06/s44222-024-00151-y-1.pdf"
-  - year: 2023
-    papers:
       - title: "Non-pyrogenicity and biocompatibility of parylene-coated magnetic bead implants"
         authors:
           - { name: "Cameron R. Taylor", highlight: true }
@@ -146,6 +156,7 @@ publications_by_year:
           - { name: "Joel M. Cohen" }
           - { name: "Hugh M. Herr" }
         venue: "Frontiers in Bioengineering and Biotechnology"
+        doi: "10.3389/fbioe.2024.1290453"
         abstract: "When rigorously manufactured, magnetic bead implants are fully biocompatible for implantation in humans."
         pdf: "https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2024.1290453/pdf"
         duplicate_download_class: true
@@ -163,6 +174,7 @@ publications_by_year:
           - { name: "Thomas J. Roberts" }
           - { name: "Hugh M. Herr" }
         venue: "Frontiers In Bioengineering And Biotechnology"
+        doi: "10.3389/fbioe.2022.1010276"
         abstract: "When rigorously manufactured, magnetic bead implants can be safely used as muscle tracking markers in humans."
         pdf: "https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2022.1010276/pdf"
         duplicate_download_class: true
@@ -176,6 +188,7 @@ publications_by_year:
           - { name: "Thomas J. Roberts" }
           - { name: "Hugh M. Herr" }
         venue: "Frontiers In Bioengineering And Biotechnology"
+        doi: "10.3389/fbioe.2022.1010275"
         abstract: "Magnetomicrometry enables untethered muscle tissue length tracking in freely-moving animals."
         pdf: "https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2022.1010275/pdf"
         duplicate_download_class: true
@@ -191,6 +204,7 @@ publications_by_year:
           - { name: "Hugh M. Herr" }
         and_before_last: true
         venue: "Science Robotics"
+        doi: "10.1126/scirobotics.abg0656"
         abstract: "Magnetic beads can be used for real-time minimally-invasive muscle tissue length tracking."
         pdf: "https://dam-prod2.media.mit.edu/x/2021/08/19/Magnetomicrometry_AuthorsVersion.pdf"
         duplicate_download_class: true
@@ -206,6 +220,9 @@ publications_by_year:
           - { name: "Lora Brugnaro" }
           - { name: "Adriana Mallozzi" }
         venue: "Extended Abstracts Of The 2020 CHI Conference On Human Factors In Computing Systems"
+        doi: "10.1145/3334480.3383096"
+        proceedings: true
+        download_type: page
         abstract: "Assistive technology hackathons provide a powerful educational and service experience for engineering students."
         pdf: "https://dl.acm.org/doi/abs/10.1145/3334480.3383096"
         duplicate_download_class: true
@@ -218,6 +235,7 @@ publications_by_year:
           - { name: "Haley G. Abramson" }
           - { name: "Hugh M. Herr" }
         venue: "IEEE Sensors Journal"
+        doi: "10.1109/JSEN.2019.2936766"
         abstract: "Magnets can be tracked at high speed by using common subexpression elimination to calculate the optimization gradient."
         pdf: "assets/publications/low_latency_magnet_tracking_authors_version.pdf"
   - year: 2017
@@ -233,6 +251,7 @@ publications_by_year:
           - { name: "Anthony N. Zorzos" }
           - { name: "Hugh M. Herr" }
         venue: "Science Robotics"
+        doi: "10.1126/scirobotics.aan2971"
         abstract: "Surgical attachment of the agonist and antagonist muscles after amputation restores proprioceptive feedback."
         pdf: "https://dam-prod2.media.mit.edu/x/2018/05/29/Srinivasanetal-2017-On%20prosthetic%20control.pdf"
         duplicate_download_class: true

@@ -2,7 +2,13 @@ sections:
   - title: "Principal Investigator (PI)"
     style: pi
     members:
-      - name: "Cameron R. Taylor, Ph.D."
+      - name: "Cameron R. Taylor"
+        honorific_suffix: "Ph.D."
+        id: "cameron-r-taylor"
+        same_as:
+          - "https://orcid.org/0000-0001-7618-0544"
+          - "https://scholar.google.com/citations?hl=en&user=ECmR0YkAAAAJ"
+          - "https://bme.unc.edu/bme-person/cameron-taylor/"
         image: "assets/profile_pictures/crtaylor_profile.png"
         image_alt: "Cameron R. Taylor, Ph.D"
         caption_lines:

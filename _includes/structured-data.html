@@ -1,0 +1,75 @@
+{%- assign home_url = '/' | absolute_url -%}
+{%- assign website_id = home_url | append: '#website' -%}
+{%- assign lab_id = home_url | append: '#lab' -%}
+{%- assign pi_section = site.data.people.sections | where: 'style', 'pi' | first -%}
+{%- assign pi = pi_section.members | first -%}
+{%- assign pi_id = '/people.html' | absolute_url | append: '#' | append: pi.id -%}
+{%- capture department -%}
+{"@type": "Organization", "name": {{ site.data.lab.department | jsonify }}}
+{%- endcapture -%}
+
+{%- capture metadata -%}
+{%- case page.nav_active -%}
+{%- when 'home' -%}
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": {{ website_id | jsonify }},
+      "url": {{ home_url | jsonify }},
+      "name": {{ page.og.title | jsonify }},
+      "alternateName": {{ site.data.lab.full_name | jsonify }},
+      "publisher": { "@id": {{ lab_id | jsonify }} }
+    },
+    {
+      "@type": "ResearchOrganization",
+      "@id": {{ lab_id | jsonify }},
+      "url": {{ home_url | jsonify }},
+      "name": {{ site.data.lab.full_name | jsonify }},
+      "alternateName": {{ page.og.title | jsonify }},
+      "logo": {{ page.og.image | jsonify }},
+      "parentOrganization": {{ department }}
+    }
+  ]
+}
+{%- when 'people' -%}
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": {{ pi_id | jsonify }},
+  "name": {{ pi.name | jsonify }},
+  "honorificSuffix": {{ pi.honorific_suffix | jsonify }},
+  "jobTitle": {{ pi.caption_lines.first | jsonify }},
+  "image": {{ pi.image | absolute_url | jsonify }},
+  "affiliation": {{ department }},
+  "memberOf": { "@type": "ResearchOrganization", "@id": {{ lab_id | jsonify }}, "name": {{ site.data.lab.full_name | jsonify }} },
+  "sameAs": {{ pi.same_as | jsonify }}
+}
+{%- when 'calculator' -%}
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": {{ page.url | absolute_url | append: '#calculator' | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "name": {{ page.title | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "author": {
+    "@type": "Person",
+    "@id": {{ pi_id | jsonify }},
+    "name": {{ pi.name | jsonify }}
+  },
+  "isPartOf": { "@type": "WebSite", "@id": {{ website_id | jsonify }}, "url": {{ home_url | jsonify }} },
+  "isAccessibleForFree": true
+}
+{%- when 'publications' -%}
+{% include publication-data.html %}
+{%- endcase -%}
+{%- endcapture -%}
+
+{%- comment -%}Escape markup after JSON serialization so text cannot end the script element.{%- endcomment -%}
+{%- if metadata != empty -%}
+    <script type="application/ld+json">
+{{ metadata | strip | replace: '<', '\u003c' }}
+    </script>
+{% endif -%}

@@ -1,4 +1,4 @@
-        <div class="d-flex flex-column flex-lg-row align-items-start mb-4">
+        <div{% if include.person.id %} id="{{ include.person.id | escape }}"{% endif %} class="d-flex flex-column flex-lg-row align-items-start mb-4">
             <!-- Left Column: Image in a Square Box -->
             <div class="ms-4 me-3">
 {% if include.style == "pi" %}
@@ -8,7 +8,7 @@
 {% endif %}
                     <img src="{{ include.person.image }}" alt="{{ include.person.image_alt }}" class="img-fluid">
                     <p class="text-center mt-3">
-                        {{ include.person.name }}<br>
+                        {{ include.person.name }}{% if include.person.honorific_suffix %}, {{ include.person.honorific_suffix }}{% endif %}<br>
 {%- if include.person.role -%}
                         {{ include.person.role }}
 {%- elsif include.person.caption_lines -%}
