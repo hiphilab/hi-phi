@@ -3,7 +3,20 @@ url: "https://hiphilab.org"
 baseurl: ""
 markdown: kramdown
 theme: null
-plugins: []
+plugins:
+  - jekyll-sitemap
+
+# Keep off-menu pages and paper downloads accessible without listing them
+# in the sitemap. New pages are included by default.
+defaults:
+  - scope: { path: "culture.md" }
+    values: { sitemap: false }
+  - scope: { path: "news.md" }
+    values: { sitemap: false }
+  - scope: { path: "projects.md" }
+    values: { sitemap: false }
+  - scope: { path: "assets/publications" }
+    values: { sitemap: false }
 
 exclude:
   - Gemfile
