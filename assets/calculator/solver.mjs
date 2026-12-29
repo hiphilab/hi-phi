@@ -1,6 +1,7 @@
 // Exact finite differences. The weights returned here are dimensionless.
 // The equation and generated code apply the remaining factor of 1 / h^d.
 
+const POINTS_ERROR = 'Please enter a comma-separated list of values for the locations of sampled points.';
 const MAX_POINTS = 1024;
 const MAX_DIGITS = 4096;
 const MAX_INPUT = 65_536;
@@ -22,10 +23,10 @@ function gcd(a, b) {
 
 // Never pass a mantissa through a Number. Distinct locations closer than
 // one floating-point step must remain distinct matrix columns.
-function parseNumber(token, index) {
+function parseNumber(token) {
     const match = /^([+-]?)(\d*)(?:\.(\d+))?(?:[eE]([+-]?\d+))?$/.exec(token);
     if (!match || (!match[2] && !match[3])) {
-        invalid('points', 'Enter a complete number at location ' + (index + 1) + '.');
+        invalid('points', POINTS_ERROR);
     }
     const [, sign, whole, fraction = '', power = '0'] = match;
     const exponent = Number(power);
@@ -41,8 +42,8 @@ function parseNumber(token, index) {
 function parseRatio(token, index) {
     const parts = token.split('/');
     if (parts.length > 2) invalid('points', 'Use a single slash for each fraction.');
-    const [a, b] = parseNumber(parts[0], index);
-    const [c, d] = parts.length === 2 ? parseNumber(parts[1], index) : [1n, 1n];
+    const [a, b] = parseNumber(parts[0]);
+    const [c, d] = parts.length === 2 ? parseNumber(parts[1]) : [1n, 1n];
     if (!c) invalid('points', 'The denominator at location ' + (index + 1) + ' cannot be zero.');
     const p = a * d;
     const q = b * c;
@@ -73,11 +74,11 @@ function parsePoints(input) {
         .replace(/ ?\/ ?/g, '/').replace(/([+-]) (?=[.\d])/g, '$1');
     if (BRACKETS.has(text[0])) {
         if (BRACKETS.get(text[0]) !== text.at(-1)) {
-            invalid('points', 'Use matching brackets around the sample locations.');
+            invalid('points', POINTS_ERROR);
         }
         text = text.slice(1, -1).trim();
     }
-    if (!text) invalid('points', 'Enter at least one sample location.');
+    if (!text) invalid('points', POINTS_ERROR);
 
     const tokens = text.split(/ ?[,;] ?| /);
     const unique = new Map();
@@ -93,12 +94,13 @@ function parsePoints(input) {
 
 function parseOrder(input, count) {
     const text = String(input).trim();
+    if (!text) invalid('order', 'Please enter a derivative order.');
     if (!/^\d+$/.test(text)) {
-        invalid('order', 'Enter a nonnegative integer derivative order.');
+        invalid('order', 'Please enter a non-negative integer derivative order.');
     }
     const order = Number(text);
     if (order >= count) {
-        invalid('order', 'The derivative order must be smaller than the number of distinct locations (' + count + ').');
+        invalid('order', 'Please enter a derivative order that is less than the number of points in your stencil.');
     }
     return order;
 }

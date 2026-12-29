@@ -1,120 +1,190 @@
 {% raw %}
-<p>
-    I was taking Gilbert Strang's Computational Science and Engineering class from Norbert Stoop,
-    and Professor Stoop asked us to determine the coefficients for the difference equation
-</p>
+<p>I was taking Gilbert Strang's Computational Science and Engineering Class from Norbert Stoop, and Professor Stoop asked us to determine the coefficients for the difference equation</p>
 <div class="math-scroll">
-    $$\frac{\partial^4 f}{\partial x^4}\approx
-    Af(x-2h)+Bf(x-h)+Cf(x)+Df(x+h)+Ef(x+2h).$$
+    $$\frac{\partial^4f}{\partial x^4}
+    \approx
+    Af(x-2h)
+    +
+    Bf(x-h)
+    +
+    Cf(x)
+    +
+    Df(x+h)
+    +
+    Ef(x+2h)
+    $$
 </div>
-<p>
-    I asked him after class if he could recommend a strategy for solving the problem methodically,
-    and he suggested I consider Taylor expansions. The formula for a Taylor expansion is
-</p>
+<p>I asked him after class if he could recommend a strategy for solving the problem methodically, and he suggested I consider Taylor expansions.  The formula for a Taylor expansion is</p>
 <div class="math-scroll">
     $$f(b)=f(a)+\frac{f'(a)}{1!}(b-a)+\frac{f''(a)}{2!}(b-a)^2+\ldots$$
 </div>
-<p>
-    So, after some serious thought, I began by expanding the first term, \(Af(x-2h)\),
-    with \(b=x-2h\) and \(a=x\), getting
-</p>
+<p>so, after some serious thought, I began by expanding the first term, \(Af(x-2h)\), with \(b=x-2h\) and \(a=x\), getting</p>
 <div class="math-scroll">
-    $$Af(x)+Af'(x)(-2h)+\frac{A}{2}f''(x)(-2h)^2
-    +\frac{A}{6}f'''(x)(-2h)^3+\frac{A}{24}f''''(x)(-2h)^4
-    +\frac{A}{120}f'''''(x)(-2h)^5+\ldots$$
+    $$
+    A                f(x)
+    +A               f'(x)     (-2h)
+    +A \frac{1}{2}   f''(x)    (-2h)^2
+    +A \frac{1}{6}   f'''(x)   (-2h)^3
+    +A \frac{1}{24}  f''''(x)  (-2h)^4
+    +A \frac{1}{120} f'''''(x) (-2h)^5
+    +\ldots
+    $$
 </div>
-<p>I then did the same for all of the other terms.</p>
+<p>I then did the same for all of the other terms in the numerator</p>
 <div class="math-scroll">
-    $$+Bf(x)+Bf'(x)(-h)+\frac{B}{2}f''(x)(-h)^2
-    +\frac{B}{6}f'''(x)(-h)^3+\frac{B}{24}f''''(x)(-h)^4
-    +\frac{B}{120}f'''''(x)(-h)^5+\ldots$$
+    $$
+    +B               f(x)
+    +B               f'(x)     (-h)
+    +B \frac{1}{2}   f''(x)    (-h)^2
+    +B \frac{1}{6}   f'''(x)   (-h)^3
+    +B \frac{1}{24}  f''''(x)  (-h)^4
+    +B \frac{1}{120} f'''''(x) (-h)^5
+    +\ldots
+    $$
 </div>
 <div class="math-scroll">
-    $$+Cf(x)$$
+    $$
+    +C               f(x)
+    $$
 </div>
 <div class="math-scroll">
-    $$+Df(x)+Df'(x)h+\frac{D}{2}f''(x)h^2
-    +\frac{D}{6}f'''(x)h^3+\frac{D}{24}f''''(x)h^4
-    +\frac{D}{120}f'''''(x)h^5+\ldots$$
+    $$
+    +D               f(x)
+    +D               f'(x)     (h)
+    +D \frac{1}{2}   f''(x)    (h)^2
+    +D \frac{1}{6}   f'''(x)   (h)^3
+    +D \frac{1}{24}  f''''(x)  (h)^4
+    +D \frac{1}{120} f'''''(x) (h)^5
+    +\ldots
+    $$
 </div>
 <div class="math-scroll">
-    $$+Ef(x)+Ef'(x)(2h)+\frac{E}{2}f''(x)(2h)^2
-    +\frac{E}{6}f'''(x)(2h)^3+\frac{E}{24}f''''(x)(2h)^4
-    +\frac{E}{120}f'''''(x)(2h)^5+\ldots$$
+    $$
+    +E               f(x)
+    +E               f'(x)     (2h)
+    +E \frac{1}{2}   f''(x)    (2h)^2
+    +E \frac{1}{6}   f'''(x)   (2h)^3
+    +E \frac{1}{24}  f''''(x)  (2h)^4
+    +E \frac{1}{120} f'''''(x) (2h)^5
+    +\ldots
+    $$
 </div>
-<p>
-    I needed to choose \(A, B, C, D\) and \(E\) so that when I added the expansions,
-    all the \(f(x)\), \(f'(x)\), \(f''(x)\) and \(f'''(x)\) terms would cancel and the
-    coefficients of \(f''''(x)\) would sum to one. This gave me five equations.
-</p>
+<p>Now since I needed to choose \(A, B, C, D\) and \(E\) such that the summation of all of these terms results in the cancellation of all \(f(x)\), \(f'(x)\), \(f''(x)\), and \(f'''(x)\) terms and results in the \(f''''(x)\) coefficients summing to one, this requires us to fulfill the equations</p>
 <div class="math-scroll">
-    $$\begin{aligned}
-    A+B+C+D+E &= 0 \\
-    -2A-B+D+2E &= 0 \\
-    4A+B+D+4E &= 0 \\
-    -8A-B+D+8E &= 0 \\
-    16A+B+D+16E &= \frac{24}{h^4}
-    \end{aligned}$$
+    $$A+B+C+D+E=0
+    $$
 </div>
-<p>
-    If we let \(\delta(n)\) equal one when \(n=0\) and zero otherwise, we can write these
-    equations in general form as
-</p>
 <div class="math-scroll">
-    $$(-2)^nA+(-1)^nB+C\delta(n)+1^nD+2^nE=\frac{4!}{h^4}\delta(n-4)
-    \quad\text{for } 0\leq n\leq4$$
+    $$-2A-B+D+2E=0
+    $$
+</div>
+<div class="math-scroll">
+    $$4A+B+D+4E=0
+    $$
+</div>
+<div class="math-scroll">
+    $$-8A-B+D+8E=0
+    $$
+</div>
+<div class="math-scroll">
+    $$16A+B+D+16E=\frac{24}{h^4}
+    $$
+</div>
+<p>These can be rewritten in general form as</p>
+<div class="math-scroll">
+    $$(-2)^nA+(-1)^nB+C\delta(n)+1^nD+2^nE=\frac{4!}{h^4}\delta(n-4) \mbox{ for } 0\leq n\leq4
+    $$
 </div>
 <p>or in matrix form as</p>
 <div class="math-scroll">
-    $$\begin{bmatrix}
-     1 &  1 & 1 & 1 & 1 \\
+    $$
+    \begin{bmatrix}
+    1  & 1  & 1 & 1 & 1 \\
     -2 & -1 & 0 & 1 & 2 \\
-     4 &  1 & 0 & 1 & 4 \\
+    4  & 1  & 0 & 1 & 4 \\
     -8 & -1 & 0 & 1 & 8 \\
-    16 &  1 & 0 & 1 & 16
+    16 & 1  & 0 & 1 & 16 \\
     \end{bmatrix}
-    \begin{bmatrix} A \\ B \\ C \\ D \\ E \end{bmatrix}
-    =\frac{1}{h^4}
-    \begin{bmatrix} 0 \\ 0 \\ 0 \\ 0 \\ 24 \end{bmatrix}.$$
+    \begin{bmatrix}
+    A \\ B \\ C \\ D \\ E
+    \end{bmatrix}
+    =
+    \frac{1}{h^4}
+    \begin{bmatrix}
+    0 \\ 0 \\ 0 \\ 0 \\ 24
+    \end{bmatrix}
+    $$
 </div>
-<p>This matrix is invertible, and the solution is</p>
+<p>Now this matrix is invertible, and the solution is</p>
 <div class="math-scroll">
-    $$\begin{bmatrix} A \\ B \\ C \\ D \\ E \end{bmatrix}
-    =\frac{1}{h^4}
-    \begin{bmatrix} 1 \\ -4 \\ 6 \\ -4 \\ 1 \end{bmatrix}.$$
+    $$
+    \begin{bmatrix}
+    A \\ B \\ C \\ D \\ E
+    \end{bmatrix}
+    =
+    \frac{1}{h^4}
+    \begin{bmatrix}
+    1  & 1  & 1 & 1 & 1 \\
+    -2 & -1 & 0 & 1 & 2 \\
+    4  & 1  & 0 & 1 & 4 \\
+    -8 & -1 & 0 & 1 & 8 \\
+    16 & 1  & 0 & 1 & 16 \\
+    \end{bmatrix}^{-1}
+    \begin{bmatrix}
+    0 \\ 0 \\ 0 \\ 0 \\ 24
+    \end{bmatrix}
+    =
+    \frac{1}{h^4}
+    \begin{bmatrix}
+    1  \\
+    -4 \\
+    6  \\
+    -4 \\
+    1  \\
+    \end{bmatrix}
+    $$
 </div>
 <p>Substituting these values back into the original equation, we have the difference equation</p>
 <div class="math-scroll">
-    $$\frac{\partial^4 f}{\partial x^4}
-    \approx\frac{f(x-2h)-4f(x-h)+6f(x)-4f(x+h)+f(x+2h)}{h^4}.$$
+    $$\frac{\partial^4f}{\partial x^4}
+    \approx
+    \frac{
+    f(x-2h)
+    +
+    -4f(x-h)
+    +
+    6f(x)
+    +
+    -4f(x+h)
+    +
+    f(x+2h)
+    }
+    {h^4}
+    $$
 </div>
-<p>
-    The same idea works for any stencil \(s\) of \(N\) distinct points and any integer
-    derivative order \(0\leq d&lt;N\). For samples at \(x+s_1h,\ldots,x+s_Nh\), the
-    coefficients \(c_1\) through \(c_N\) satisfy
-</p>
+<p>Carefully considering the general form above, it is noticed that this equation can be generalized to obtain the finite difference equation from any finite difference stencil given the desired derivative order (provided the desired finite difference equation exists for the given derivative order).  Given a stencil \(s\) of length \(N\) and derivative order \(d&lt; N\), the coefficients \(c\) are given by the finite difference coefficients equation</p>
 <div class="math-scroll">
-    $$s_1^nc_1+\ldots+s_N^nc_N=\frac{d!}{h^d}\delta(n-d)
-    \quad\text{for } 0\leq n\leq N-1.$$
+    $$s_1^nc_1 + \ldots + s_N^nc_N = \frac{d!}{h^d}\delta(n-d) \mbox{ for }
+    0 \leq n \leq N-1
+    $$
 </div>
 <p>These equations can be written in matrix form as</p>
 <div class="math-scroll">
-    $$\begin{bmatrix}
-    s_1^0 & \ldots & s_N^0 \\
-    \vdots & \ddots & \vdots \\
-    s_1^{N-1} & \ldots & s_N^{N-1}
+    $$
+    \begin{bmatrix}
+    s_1^0 &  \ldots & s_N^0 \\
+    \vdots &  \ddots & \vdots \\
+    s_1^{N-1} &   \ldots & s_N^{N-1} \\
     \end{bmatrix}
-    \begin{bmatrix} c_1 \\ \vdots \\ c_N \end{bmatrix}
-    =\frac{1}{h^d}
-    \begin{bmatrix} 0 \\ \vdots \\ d! \\ \vdots \\ 0 \end{bmatrix}.$$
+    \begin{bmatrix}
+    c_1 \\ \vdots \\ c_N
+    \end{bmatrix}
+    =
+    \frac{1}{h^d}
+    \begin{bmatrix}
+    0 \\ \vdots \\ d! \\ \vdots \\ 0
+    \end{bmatrix}
+    $$
 </div>
-<p>
-    The \(d!\) goes in the row for \(n=d\), counting from \(n=0\) at the top.
-    Each time \(s\) and \(d\) are altered in the calculator above, this matrix equation is solved for the coefficients \(c_1\) through \(c_N\) and the resulting finite difference equation is displayed.
-</p>
-<p>
-    The <strong>Weights</strong> are \(w_i=h^dc_i\), in the order of your sampled points.
-    For the five-point example above they are \(1,-4,6,-4,1\). The common factor
-    \(1/h^4\) appears once in the equation.
-</p>
+<p>Each time \(s\) and \(d\) are altered in the calculator above, this matrix equation is solved for the coefficients \(c_1\) through \(c_N\) and the resulting finite difference equation is displayed.</p>
 {% endraw %}
