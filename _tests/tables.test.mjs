@@ -2,7 +2,7 @@ import {strict as assert} from 'node:assert';
 import {createHash} from 'node:crypto';
 import {test} from 'node:test';
 import {solve} from '../assets/calculator/solver.mjs';
-import {weights, equation, decimal, python} from '../assets/calculator/formatters.mjs';
+import {weights, equation, python} from '../assets/calculator/formatters.mjs';
 
 // Numeric checksums from the published rows (including explicit zero weights).
 // Read each derivative block from top to bottom, then each row left to right.
@@ -14,7 +14,7 @@ function table(name, start, counts, digest) {
         counts.forEach((sizes, d) => {
             for (const n of sizes) {
                 const offsets = Array.from({length:n}, (_, i) => start(n) + i);
-                rows.push(weights(solve(offsets.join(','), d), false));
+                rows.push(weights(solve(offsets.join(','), d)));
             }
         });
         assert.equal(createHash('sha256').update(rows.join('\n')).digest('hex'), digest);
@@ -52,24 +52,23 @@ table('Backward table', n => 1-n,
 
 test('the exact weight list, original partial notation and indexed Python agree', () => {
     const r = solve('-2,-1,0,1,2', 1);
-    assert.equal(weights(r, false), '1/12,-2/3,0,2/3,-1/12');
+    assert.equal(weights(r), '1/12,-2/3,0,2/3,-1/12');
     assert.equal(equation(r), '\\frac{\\partial^{(1)}f}{\\partial x^{(1)}}\\approx\\frac{1f(x-2h)-8f(x-1h)+0f(x+0h)+8f(x+1h)-1f(x+2h)}{12h^{1}}');
     assert.equal(python(r), 'f_x = (f[i-2] - 8*f[i-1] + 8*f[i+1] - f[i+2]) / (12*h)');
 });
 
 test('fractional Python and sample comments follow input order', () => {
     const r = solve('1/3,0,-1/3', 1);
-    assert.equal(weights(r, false), '3/2,0,-3/2');
-    assert.equal(weights(r, true), '1.5,0,-1.5');
+    assert.equal(weights(r), '3/2,0,-3/2');
     assert.equal(python(r), '# samples = [f(x+1/3*h), f(x), f(x-1/3*h)]\nf_x = (3*samples[0] - 3*samples[2]) / (2*h)');
     assert.match(equation(r), /\\frac\{1\}\{3\}h/);
 });
 
-test('rounded views preserve scale even beyond double precision', () => {
-    assert.equal(decimal(-2n, 3n), '-0.6666666666666667');
-    assert.equal(decimal(10n**800n, 3n*10n**800n), '0.3333333333333333');
-    assert.equal(decimal(10n**4096n, 1n), '1e4096');
-    assert.equal(decimal(1n, 10n**4096n), '1e-4096');
-    assert.equal(decimal(99999999999999999n, 10n**17n), '1');
+test('weights remain reduced fractions beyond double precision', () => {
+    const scale = '1' + '0'.repeat(4096);
+    assert.equal(weights(solve('0,3e-4096', 1)), '-' + scale + '/3,' + scale + '/3');
+    assert.equal(weights(solve('0,1e4096/3', 1)), '-3/' + scale + ',3/' + scale);
+    const factor = 10n ** 800n;
+    assert.equal(weights({numerators: [-factor, 0n, factor], denominator: 3n * factor}), '-1/3,0,1/3');
     assert.match(python(solve('0,1e-4096', 1)), /from fractions import Fraction/);
 });

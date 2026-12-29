@@ -101,7 +101,6 @@ as soon as either field changes.
   the denominators in each row of the Taylor matrix, and uses fraction-free
   elimination and back substitution specialized to its Vandermonde structure.
 - `worker.mjs` and `formatters.mjs` compute the outputs away from the UI thread.
-  The exact and decimal views share the same integer solution.
 - `calculator.mjs` handles input, cancellation, copying, disclosures and
   locally hosted MathJax. See `assets/calculator/mathjax/NOTICE.txt` for sources.
 

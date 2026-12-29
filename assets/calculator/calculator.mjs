@@ -6,7 +6,6 @@ const status = byId('status');
 const equation = byId('stencil');
 const narrow = matchMedia('(max-width: 740px)');
 let current;
-let rounded = false;
 let pending;
 let worker;
 let revision = 0;
@@ -75,12 +74,6 @@ async function renderEquation() {
     }
 }
 
-function formatWeights() {
-    byId('exact').setAttribute('aria-pressed', String(!rounded));
-    byId('decimal').setAttribute('aria-pressed', String(rounded));
-    byId('weights').textContent = current ? (rounded ? current.decimal : current.exact) : '';
-}
-
 function fail(message, field) {
     results.hidden = true;
     results.removeAttribute('aria-busy');
@@ -141,7 +134,7 @@ function calculate(delay = 0) {
             }
             results.hidden = false;
             results.removeAttribute('aria-busy');
-            formatWeights();
+            byId('weights').textContent = data.exact;
             byId('python').textContent = data.python;
             renderEquation();
             status.className = 'visually-hidden';
@@ -153,19 +146,6 @@ function calculate(delay = 0) {
 
 narrow.addEventListener('change', renderEquation);
 for (const field of [points, order]) field.addEventListener('input', () => calculate(110));
-for (const button of document.querySelectorAll('[data-points]')) {
-    button.addEventListener('click', () => {
-        points.value = button.dataset.points;
-        order.value = button.dataset.order;
-        calculate();
-    });
-}
-for (const id of ['exact', 'decimal']) {
-    byId(id).addEventListener('click', () => {
-        rounded = id === 'decimal';
-        formatWeights();
-    });
-}
 
 // Only the first unopened section in reading order gets the lab's animation.
 // Closing a section never puts it back in the sequence.

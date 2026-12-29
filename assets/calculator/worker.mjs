@@ -5,8 +5,7 @@ self.onmessage = ({data: {points, order}}) => {
     try {
         const result = solve(points, order);
         self.postMessage({
-            exact: weights(result, false),
-            decimal: weights(result, true),
+            exact: weights(result),
             latex: equation(result),
             narrow: equation(result, true),
             python: python(result),

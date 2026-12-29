@@ -1,5 +1,4 @@
-// Formats consume the same immutable, ordered solve result. Conversion to
-// decimals is strictly for display. Neither the TeX nor the code relies on it.
+// Formats consume the same immutable, ordered solve result.
 function magnitude(n) {
     return n < 0n ? -n : n;
 }
@@ -10,34 +9,8 @@ function fraction(n, d) {
     return a === d ? String(n / d) : (n / a) + '/' + (d / a);
 }
 
-// Round a ratio to 16 significant digits without first rounding either
-// integer, even when both are outside the range of a floating-point Number.
-export function decimal(n, d) {
-    if (!n) return '0';
-    const sign = n < 0n ? '-' : '';
-    n = magnitude(n);
-    let exponent = String(n).length - String(d).length;
-    if (exponent < 0) n *= 10n ** BigInt(-exponent);
-    else d *= 10n ** BigInt(exponent);
-    if (n < d) {
-        exponent--;
-        n *= 10n;
-    }
-    let digits = String((n * 10n ** 15n + d / 2n) / d);
-    if (digits.length > 16) exponent++;
-    digits = digits.replace(/0+$/, '');
-    if (exponent < -5 || exponent >= 16) {
-        return sign + digits[0] + (digits.length > 1 ? '.' + digits.slice(1) : '') + 'e' + exponent;
-    }
-    if (exponent < 0) return sign + '0.' + '0'.repeat(-1 - exponent) + digits;
-    const split = exponent + 1;
-    return sign + (digits.length <= split ? digits.padEnd(split, '0')
-        : digits.slice(0, split) + '.' + digits.slice(split));
-}
-
-export function weights({numerators, denominator}, rounded) {
-    const format = rounded ? decimal : fraction;
-    return numerators.map(n => format(n, denominator)).join(',');
+export function weights({numerators, denominator}) {
+    return numerators.map(n => fraction(n, denominator)).join(',');
 }
 
 function texPoint(offset) {
