@@ -1,13 +1,13 @@
 /* Inherit the same body, paragraph and title typography as the lab pages. */
 .calculator {
-    --tulip: #FF9E1B;
+    --amber: #C87400;
     --navy: #13294B;
     max-width: 1080px;
     padding: 20px 1.5rem 3rem;
 }
 .calculator h1 {
     text-align: center;
-    color: var(--tulip);
+    color: var(--amber);
     margin-bottom: 1rem;
 }
 .calculator .custom-button:not(.is-next) { animation: none; }
@@ -31,7 +31,7 @@
     font-size: 1rem;
     padding: .55rem .85rem;
     color: inherit;
-    border: 1.5px solid var(--tulip);
+    border: 1.5px solid var(--amber);
     border-radius: .32rem;
 }
 .calculator .form-control { box-shadow: inset 0 1px 2px #0000000c; }
