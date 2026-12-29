@@ -1,0 +1,32 @@
+{% raw %}
+<p>
+    Finite difference equations enable you to approximate derivatives of any order at any point
+    using a sufficiently large selection of sampled points. You can even take a derivative at a
+    location where you didn't sample the function.
+</p>
+<p>
+    To estimate the slope at a point \(x\), you use the values and relative locations of
+    surrounding points. These relative locations are collectively called the
+    <strong>finite difference stencil</strong>. This calculator takes a stencil and a desired
+    derivative order and calculates the coefficients for the finite difference equation.
+    You may be familiar with the backward difference approximation
+</p>
+<div class="math-scroll">
+    $$\frac{\partial f}{\partial x}\approx\frac{f(x)-f(x-h)}{h}.$$
+</div>
+<p>
+    Here, \(f(x)-f(x-h)\) is the finite difference and \(h\) is the spacing between the points.
+    To display this equation below, enter <strong>{-1,0}</strong> for
+    <strong>Locations of Sampled Points</strong> and <strong>1</strong> for
+    <strong>Derivative Order</strong>. The two entries in the stencil correspond to the sample
+    locations \(x-h\) and \(x\).
+</p>
+<p>
+    Other examples include the forward difference for the first derivative,
+    <strong>{0,1} and 1</strong>, the central difference for the second derivative,
+    <strong>{-1,0,1} and 2</strong>, and the five-point stencil for the fourth derivative,
+    <strong>{-2,-1,0,1,2} and 4</strong>. I encourage you to explore other combinations of
+    forward, backward, central, and offset stencils, including irregular and noninteger
+    stencils such as <strong>{-7.1,-4.2,2.4,3.14,4.7} and 4</strong>.
+</p>
+{% endraw %}

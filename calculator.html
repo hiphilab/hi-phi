@@ -1,0 +1,95 @@
+---
+layout: default
+title: Finite Difference Coefficients Calculator | Hi-PHI Lab
+description: Calculate exact finite difference weights for any derivative order on uniform or irregular stencils. Copy the equation, coefficients and Python code.
+permalink: /calculator.html
+body_class: calculator-page d-flex flex-column min-vh-100
+nav_active: calculator
+---
+<main class="container calculator">
+    <h1>Finite Difference Coefficients Calculator</h1>
+
+    <button class="custom-button" type="button" aria-expanded="false" aria-controls="intro">What is this?</button>
+    <section id="intro" class="lesson" aria-label="About finite differences" hidden>
+        {% include calculator-intro.html %}
+        <p>You can enter a fraction such as <code>1/3</code> directly. Weights follow your input order.
+        Order zero gives the interpolated value at \(x\). The calculator solves the equations
+        in your browser using exact fractions. Rounded input locations and noise in your measurements
+        can still affect the derivative. The decimal view rounds the weights to 16 significant digits.
+        The equation and Python expression always use the exact weights.</p>
+    </section>
+
+    <noscript>Enable JavaScript to calculate weights in your browser.</noscript>
+    <div class="fields">
+        <label for="points">Locations of Sampled Points</label>
+        <input class="form-control" type="text" id="points" value="-2,-1,0,1,2" placeholder="e.g. -4,-1,7,11,15"
+               autocapitalize="off" spellcheck="false" autocomplete="off" aria-describedby="points-message">
+        <div id="points-message" class="field-message" aria-live="polite"></div>
+        <div class="examples" aria-label="Example stencils" role="group">
+            <span>Examples</span>
+            <button type="button" data-points="0,1" data-order="1">Forward</button>
+            <button type="button" data-points="-1,0" data-order="1">Backward</button>
+            <button type="button" data-points="-1,0,1" data-order="2">Central</button>
+            <button type="button" data-points="-2,-1,0,1,2" data-order="4">Fourth derivative</button>
+            <button type="button" data-points="-7.1,-4.2,2.4,3.14,4.7" data-order="4">Irregular</button>
+            <button type="button" data-points="-2,-1,0,1,2" data-order="1">Reset</button>
+        </div>
+        <label for="order">Derivative Order</label>
+        <input class="form-control" type="text" id="order" value="1" inputmode="numeric" autocomplete="off"
+               aria-describedby="order-message">
+        <div id="order-message" class="field-message" aria-live="polite"></div>
+    </div>
+
+    <div id="status" role="status" aria-atomic="true"></div>
+    <section id="results" aria-label="Calculated results" hidden>
+        <div class="output-header">
+            <h2>Finite Difference Equation</h2>
+            <button type="button" data-copy="latex">Copy LaTeX</button>
+        </div>
+        <div id="stencil" class="math-scroll" tabindex="0" role="region" aria-label="Finite difference equation"></div>
+        <div class="output-header">
+            <h2>Weights</h2>
+            <div class="format" role="group" aria-label="Weight format">
+                <button aria-pressed="true" type="button" id="exact">Exact</button>
+                <button aria-pressed="false" type="button" id="decimal">Decimal</button>
+            </div>
+            <button type="button" data-copy="weights">Copy Weights</button>
+        </div>
+        <pre tabindex="0"><code id="weights"></code></pre>
+        <div class="output-header">
+            <h2>Python Code</h2>
+            <button type="button" data-copy="python">Copy Python</button>
+        </div>
+        <pre tabindex="0"><code id="python"></code></pre>
+    </section>
+    <section class="disclosure">
+        <button class="custom-button" type="button" aria-expanded="false" aria-controls="derivation">How does it work?</button>
+        <div class="lesson" id="derivation" hidden>
+            {% include calculator-derivation.html %}
+        </div>
+    </section>
+    <section class="disclosure">
+        <button class="custom-button" type="button" aria-expanded="false" aria-controls="citation">How can I cite this tool?</button>
+        <div class="lesson" id="citation" hidden>
+            <p>Cameron R. Taylor (2016). <i>Finite Difference Coefficients Calculator.</i>
+                <a href="https://hiphilab.org/calculator.html">https://hiphilab.org/calculator.html</a></p>
+            <div class="output-header">
+                <h2>BibTeX</h2>
+                <button type="button" data-copy="bibtex">Copy BibTeX</button>
+            </div>
+<pre tabindex="0"><code id="bibtex">@misc{fdcc,
+  title = {Finite Difference Coefficients Calculator},
+  author = {Taylor, Cameron R.},
+  year = {2016},
+  howpublished = {\url{https://hiphilab.org/calculator.html}}
+}</code></pre>
+        </div>
+    </section>
+    <div id="copy-status" class="visually-hidden" role="status"></div>
+    <div id="manual-copy" hidden>
+        <label for="copy-text">Select and copy this text</label>
+        <textarea id="copy-text" class="form-control" readonly></textarea>
+        <button type="button" id="done">Done</button>
+    </div>
+</main>
+<script type="module" src="{{ '/assets/calculator/calculator.mjs' | relative_url }}"></script>

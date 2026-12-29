@@ -84,3 +84,40 @@ Update the origin URL after the repository transfer:
 ```bash
 git remote set-url origin https://github.com/hiphilab/hi-phi.git
 ```
+
+## Finite Difference Coefficients Calculator
+
+Start the site as above and open [the local calculator](http://localhost:4000/calculator.html).
+Serve the generated site over HTTP so that the browser can load the JavaScript
+modules and the calculation worker. No external math service is needed.
+
+The input order determines the order of the dimensionless weights. A repeated
+location contributes only its first occurrence. The equation and Python
+expression apply the remaining factor of 1/h^d. Old results are invalidated
+as soon as either field changes.
+
+- `calculator.html` and the two calculator includes hold the UI and derivation.
+- `assets/calculator/solver.mjs` reads exact decimal and rational input, clears
+  the denominators in each row of the Taylor matrix, and uses fraction-free
+  elimination and back substitution specialized to its Vandermonde structure.
+- `worker.mjs` and `formatters.mjs` compute the outputs away from the UI thread.
+  The exact and decimal views share the same integer solution.
+- `calculator.mjs` handles input, cancellation, copying, disclosures and
+  locally hosted MathJax. See `assets/calculator/mathjax/NOTICE.txt` for sources.
+
+The calculator accepts up to 1,024 distinct locations and 65,536 input
+characters. Each scalar supports 4,096 mantissa digits and exponent magnitude
+up to 4,096. A separate estimate limits the bit size of large integer
+intermediates, especially for unrelated denominators. Inputs over budget get
+an explicit error. Equations longer than 5,000 TeX characters stay in source
+form for responsiveness. All weights remain available to copy.
+
+Run the offline numerical tests with Node.js 22 or later from the repository root.
+
+```sh
+node --test _tests/*.test.mjs
+```
+
+The tests cover exact polynomial identities, independent reference values,
+input edge cases, formatted outputs and published coefficient tables.
+The tests are excluded from the generated site by their underscore directory.

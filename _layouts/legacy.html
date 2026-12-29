@@ -12,12 +12,21 @@
 
 {{ content }}
 
-{% if page.legacy_footer == "news" %}
-{% include footer-legacy-news.html %}
-{% elsif page.legacy_footer == "culture" %}
-{% include footer-legacy-culture.html %}
-{% endif %}
+{% include footer-legacy.html %}
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.1/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const disclosures = document.querySelectorAll('.toggle-expand');
+        disclosures.forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const open = trigger.nextElementSibling.classList.contains('collapse');
+                disclosures.forEach(item => {
+                    const expanded = item === trigger && open;
+                    item.nextElementSibling.classList.toggle('collapse', !expanded);
+                    item.querySelector('.dropdown-icon').classList.toggle('expanded', expanded);
+                });
+            });
+        });
+    </script>
 </body>
 </html>

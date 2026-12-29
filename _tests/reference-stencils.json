@@ -1,0 +1,298 @@
+{
+  "convention": "In ascending offset order, divide each numerator by the common denominator and by h**order. Offsets and exact integers are strings to avoid rounding.",
+  "cases": [
+    {
+      "name": "default",
+      "offsets": [
+        "-2",
+        "-1",
+        "0",
+        "1",
+        "2"
+      ],
+      "order": 1,
+      "numerators": [
+        "1",
+        "-8",
+        "0",
+        "8",
+        "-1"
+      ],
+      "denominator": "12"
+    },
+    {
+      "name": "forward",
+      "offsets": [
+        "0",
+        "1"
+      ],
+      "order": 1,
+      "numerators": [
+        "-1",
+        "1"
+      ],
+      "denominator": "1"
+    },
+    {
+      "name": "backward",
+      "offsets": [
+        "-1",
+        "0"
+      ],
+      "order": 1,
+      "numerators": [
+        "-1",
+        "1"
+      ],
+      "denominator": "1"
+    },
+    {
+      "name": "second",
+      "offsets": [
+        "-1",
+        "0",
+        "1"
+      ],
+      "order": 2,
+      "numerators": [
+        "1",
+        "-2",
+        "1"
+      ],
+      "denominator": "1"
+    },
+    {
+      "name": "derivation",
+      "offsets": [
+        "-2",
+        "-1",
+        "0",
+        "1",
+        "2"
+      ],
+      "order": 4,
+      "numerators": [
+        "1",
+        "-4",
+        "6",
+        "-4",
+        "1"
+      ],
+      "denominator": "1"
+    },
+    {
+      "name": "fractional",
+      "offsets": [
+        "-0.5",
+        "0",
+        "0.5"
+      ],
+      "order": 1,
+      "numerators": [
+        "-1",
+        "0",
+        "1"
+      ],
+      "denominator": "1"
+    },
+    {
+      "name": "irregular",
+      "offsets": [
+        "-7.1",
+        "-4.2",
+        "2.4",
+        "3.14",
+        "4.7"
+      ],
+      "order": 4,
+      "numerators": [
+        "7452859610625",
+        "-19842596800000",
+        "232487394880000",
+        "-285939512890625",
+        "65841855200000"
+      ],
+      "denominator": "1033749389149048"
+    },
+    {
+      "name": "irregular-first",
+      "offsets": [
+        "-7.1",
+        "-4.2",
+        "2.4",
+        "3.14",
+        "4.7"
+      ],
+      "order": 1,
+      "numerators": [
+        "3147837483445083",
+        "-16108712178640640",
+        "-62328382648000768",
+        "96370765908553125",
+        "-21081508565356800"
+      ],
+      "denominator": "99239941358308608"
+    },
+    {
+      "name": "interpolation",
+      "offsets": [
+        "-1",
+        "1"
+      ],
+      "order": 0,
+      "numerators": [
+        "1",
+        "1"
+      ],
+      "denominator": "2"
+    },
+    {
+      "name": "single",
+      "offsets": [
+        "0"
+      ],
+      "order": 0,
+      "numerators": [
+        "1"
+      ],
+      "denominator": "1"
+    },
+    {
+      "name": "offset",
+      "offsets": [
+        "1",
+        "2",
+        "4"
+      ],
+      "order": 1,
+      "numerators": [
+        "-4",
+        "5",
+        "-1"
+      ],
+      "denominator": "2"
+    },
+    {
+      "name": "unbracketed-nonuniform",
+      "offsets": [
+        "-4",
+        "-1",
+        "7",
+        "11",
+        "15"
+      ],
+      "order": 2,
+      "numerators": [
+        "160768",
+        "-224675",
+        "66690",
+        "1672",
+        "-4455"
+      ],
+      "denominator": "2407680"
+    },
+    {
+      "name": "high-order",
+      "offsets": [
+        "-4",
+        "-3",
+        "-2",
+        "-1",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "order": 7,
+      "numerators": [
+        "-1",
+        "6",
+        "-14",
+        "14",
+        "0",
+        "-14",
+        "14",
+        "-6",
+        "1"
+      ],
+      "denominator": "2"
+    },
+    {
+      "name": "large-symmetric",
+      "offsets": [
+        "-12",
+        "-11",
+        "-10",
+        "-9",
+        "-8",
+        "-7",
+        "-6",
+        "-5",
+        "-4",
+        "-3",
+        "-2",
+        "-1",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "order": 1,
+      "numerators": [
+        "165",
+        "-4320",
+        "54648",
+        "-445280",
+        "2629935",
+        "-12022560",
+        "44416680",
+        "-137057184",
+        "364058145",
+        "-862952640",
+        "1941643440",
+        "-4942365120",
+        "0",
+        "4942365120",
+        "-1941643440",
+        "862952640",
+        "-364058145",
+        "137057184",
+        "-44416680",
+        "12022560",
+        "-2629935",
+        "445280",
+        "-54648",
+        "4320",
+        "-165"
+      ],
+      "denominator": "5354228880"
+    },
+    {
+      "name": "nearby-decimals",
+      "offsets": [
+        "0",
+        "0.01",
+        "0.011",
+        "0.02"
+      ],
+      "order": 2,
+      "numerators": [
+        "1230000",
+        "-20460000",
+        "20000000",
+        "-770000"
+      ],
+      "denominator": "33"
+    }
+  ]
+}

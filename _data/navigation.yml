@@ -2,32 +2,27 @@ main:
   - id: home
     label: "HOME"
     url: "index.html"
+  - id: projects
+    label: "PROJECTS"
+    url: "projects.html"
+    variant: projects
   - id: publications
     label: "PUBLICATIONS"
     url: "publications.html"
   - id: people
     label: "PEOPLE"
     url: "people.html"
+  - id: resources
+    label: "RESOURCES"
+    submenu: resources
   - id: join
     label: "JOIN US!"
     url: "join.html"
 
-projects:
-  - id: home
-    label: "HOME"
-    url: "index.html"
-  - id: projects
-    label: "PROJECTS"
-    url: "projects.html"
-  - id: publications
-    label: "PUBLICATIONS"
-    url: "publications.html"
-  - id: people
-    label: "PEOPLE"
-    url: "people.html"
-  - id: join
-    label: "JOIN US!"
-    url: "join.html"
+resources:
+  - id: calculator
+    label: "Finite Difference Coefficients Calculator"
+    url: "calculator.html"
 
 legacy_news:
   - id: home
@@ -55,7 +50,7 @@ legacy_culture:
     url: "index.html"
   - id: research
     label: "RESEARCH"
-    url: "research.html"
+    url: "projects.html"
   - id: culture
     label: "CULTURE"
     url: "culture.html"

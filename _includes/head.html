@@ -1,3 +1,4 @@
+    {% if jekyll.environment == 'production' %}
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.data.lab.analytics_id }}"></script>
     <script>
@@ -7,13 +8,23 @@
 
       gtag('config', '{{ site.data.lab.analytics_id }}');
     </script>
+    {% endif %}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ page.title }}</title>
+    <title>{{ page.title | escape }}</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.1/css/bootstrap.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    {% if page.og %}
+    <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}">
+    {% if page.nav_active == 'calculator' %}
+    <link rel="stylesheet" href="{{ '/assets/calculator/calculator.css' | relative_url }}">
+    <link rel="canonical" href="{{ site.url }}{{ page.url | relative_url }}">
+    <meta name="description" content="{{ page.description | escape }}">
+    <meta property="og:title" content="{{ page.title | escape }}">
+    <meta property="og:description" content="{{ page.description | escape }}">
+    <meta property="og:image" content="{{ site.url }}{{ '/assets/logos/hiphi_logo_white_on_carolina_blue_with_name.jpg' | relative_url }}">
+    <meta property="og:url" content="{{ site.url }}{{ page.url | relative_url }}">
+    <meta property="og:type" content="website">
+    {% elsif page.og %}
     <!-- Open Graph Meta Tags -->
     <meta property="og:title" content="{{ page.og.title }}">
     <meta property="og:description" content="{{ page.og.description }}">
@@ -26,5 +37,3 @@
     <link rel="icon" type="image/png" href="assets/favicons/hiphi_favicon-32x32.png" sizes="32x32">
     <link rel="icon" type="image/png" href="assets/favicons/hiphi_favicon-48x48.png" sizes="48x48">
     <link rel="apple-touch-icon" href="assets/favicons/hiphi_favicon-180x180.png" sizes="180x180">
-    <link rel="icon" type="image/png" href="assets/favicons/hiphi_favicon-512x512.png" sizes="512x512">
-    {% include button-shadow-script.html %}

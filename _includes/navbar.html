@@ -1,18 +1,28 @@
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-light custom-navbar">
+    <nav class="navbar navbar-expand-lg navbar-light custom-navbar" aria-label="Main">
         <div class="container">
-            <a class="navbar-brand" href="index.html"><img src="assets/logos/hiphi_logo_black_short_name.svg" alt="Lab Logo with Full Name" class="logo" style="width: 250px; height: auto;"></a>
+            <a class="navbar-brand" href="{{ '/index.html' | relative_url }}"><img src="{{ '/assets/logos/hiphi_logo_black_short_name.svg' | relative_url }}" alt="Hi-PHI Lab home" class="logo"></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
                     {% for item in site.data.navigation.main %}
-                    <li class="nav-item me-3">
-                        {% if item.id == "home" %}
-                        <a class="nav-link{% if page.nav_active == 'home' %} active{% endif %}" aria-current="page" href="{{ item.url }}">{{ item.label }}</a>
+                    {% if item.variant and item.variant != page.nav_variant %}{% continue %}{% endif %}
+                    <li class="nav-item me-lg-1 me-xl-3{% if item.submenu %} dropdown{% endif %}">
+                        {% if item.submenu %}
+                        {% assign children = site.data.navigation[item.submenu] %}
+                        {% assign child_ids = children | map: 'id' %}
+                        <button class="nav-link dropdown-toggle{% if child_ids contains page.nav_active %} active{% endif %}" type="button" id="nav-{{ item.id }}" data-bs-toggle="dropdown" aria-expanded="false">
+                            {{ item.label }}
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-lg-end" aria-labelledby="nav-{{ item.id }}">
+                            {% for child in children %}
+                            <li><a class="dropdown-item{% if page.nav_active == child.id %} active{% endif %}"{% if page.nav_active == child.id %} aria-current="page"{% endif %} href="{{ child.url | relative_url }}">{{ child.label }}</a></li>
+                            {% endfor %}
+                        </ul>
                         {% else %}
-                        <a class="nav-link{% if page.nav_active == item.id %} active{% endif %}" href="{{ item.url }}">{{ item.label }}</a>
+                        <a class="nav-link{% if page.nav_active == item.id %} active{% endif %}"{% if page.nav_active == item.id %} aria-current="page"{% endif %} href="{{ item.url | relative_url }}">{{ item.label }}</a>
                         {% endif %}
                     </li>
                     {% endfor %}

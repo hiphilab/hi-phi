@@ -1,0 +1,18 @@
+    {% assign variant = page.legacy_footer | prepend: 'legacy_' %}
+    <footer class="footer mt-auto">
+        <div class="container">
+            <nav aria-label="Footer" class="d-flex flex-wrap justify-content-evenly gap-3">
+                {% for item in site.data.navigation[variant] %}
+                <a class="footer-link{% if item.id == page.legacy_footer %} active{% endif %}"{% if item.id == page.legacy_footer %} aria-current="page"{% endif %} href="{{ item.url | relative_url }}">{{ item.label }}</a>
+                {% endfor %}
+            </nav>
+            <div class="text-center mt-3">
+                {% for item in site.data.navigation.resources %}
+                <a class="footer-link" href="{{ item.url | relative_url }}">{{ item.label }}</a>
+                {% endfor %}
+            </div>
+            <div class="text-start mt-5">
+                <img src="{{ '/assets/logos/BME-White-Horizontal.png' | relative_url }}" alt="Department Logo" class="footer-logo" width="300">
+            </div>
+        </div>
+    </footer>

@@ -4,11 +4,7 @@
 {% include head.html %}
 </head>
 <body class="{{ page.body_class }}">
-{% if page.nav_variant == "projects" %}
-{% include navbar-projects.html %}
-{% else %}
 {% include navbar.html %}
-{% endif %}
 
 {{ content }}
 

@@ -37,6 +37,32 @@
     font-family: 'Roboto', sans-serif;
 }
 
+.custom-navbar .logo {
+    width: min(250px, 100vw - 110px);
+}
+
+.custom-navbar .nav-link {
+    font-size: 1rem;
+    white-space: nowrap;
+}
+
+.custom-navbar .dropdown-menu {
+    --bs-dropdown-link-active-bg: #13294B;
+    --bs-dropdown-link-hover-bg: #e2f0fa;
+}
+
+.custom-navbar .dropdown-item {
+    font-size: 1rem;
+    white-space: normal;
+}
+
+@media (min-width: 992px) {
+    .custom-navbar .dropdown-menu {
+        width: max-content;
+        max-width: 24rem;
+    }
+}
+
 .nav-link.active {
     font-weight: bold;
 }
@@ -73,36 +99,39 @@ small {
     max-height: 200px; /* Optional: Set a max height if needed */
 }
 
-.button-shadow {
-    background-color: #13294B; /* Navy */
-    border-radius: 10px;
-    z-index: 0;
-}
-
 .custom-button {
+    display: inline-block;
+    max-width: calc(100% - 5px);
     background-color: #7BAFD4; /* Carolina Blue */
     color: black;
     padding: 10px 20px;
+    border: 0;
     border-radius: 10px;
-    position: relative;
     text-decoration: none;
     font-weight: bold;
-    z-index: 1; /* Ensure button is above shadow */
-    animation: moveButton 3s infinite;
+    box-shadow: 5px 5px #13294B;
 }
 
-@keyframes moveButton {
-    0%, 80% {
-        top: 0;
-        left: 0;
+.custom-button:focus-visible {
+    outline: 3px solid #13294B;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .custom-button {
+        animation: moveButton 3s infinite;
     }
-    90% {
-        top: 5px; /* Move down */
-        left: 5px; /* Move right */
-    }
-    100% {
-        top: 0;
-        left: 0;
+
+    /* The face moves down onto a stationary shadow, even as the page reflows. */
+    @keyframes moveButton {
+        0%, 80%, 100% {
+            transform: translate(0, 0);
+            box-shadow: 5px 5px #13294B;
+        }
+        90% {
+            transform: translate(5px, 5px);
+            box-shadow: 0 0 #13294B;
+        }
     }
 }
 
@@ -111,6 +140,17 @@ small {
     background-color: #13294B; /* Navy */
     padding: 15px;
     color: #7BAFD4; /* Carolina Blue */
+}
+
+.footer-link {
+    color: #fff;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.footer-link:is(:hover, :focus-visible, .active) {
+    color: #7BAFD4;
+    text-decoration: underline;
 }
 
 /* Group spacing adjustments */
