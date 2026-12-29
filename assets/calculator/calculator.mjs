@@ -212,6 +212,24 @@ function calculate(delay = 0) {
 narrow.addEventListener('change', renderEquation);
 for (const field of [points, order]) field.addEventListener('input', () => calculate(110));
 
+// A lesson can be opened at desktop width and then resized or rotated.
+// Include just the equations that need horizontal scrolling in the tab order.
+function updateEquationFocus(block) {
+    if (block.scrollWidth > block.clientWidth) block.tabIndex = 0;
+    else block.removeAttribute('tabindex');
+}
+const lessonEquations = document.querySelectorAll('.calculator .lesson .math-scroll');
+const updateLessonFocus = () => lessonEquations.forEach(updateEquationFocus);
+if (window.ResizeObserver) {
+    const observer = new ResizeObserver(entries => {
+        for (const {target} of entries) updateEquationFocus(target);
+    });
+    lessonEquations.forEach(block => observer.observe(block));
+} else {
+    window.addEventListener('resize', updateLessonFocus);
+}
+document.fonts?.addEventListener('loadingdone', updateLessonFocus);
+
 // Only the first unopened section in reading order gets the lab's animation.
 // Closing a section never puts it back in the sequence.
 const disclosures = document.querySelectorAll('.calculator .custom-button[aria-controls]');
@@ -227,15 +245,14 @@ for (const button of disclosures) {
         if (unopened.delete(button)) highlightNext();
         panel.hidden = !panel.hidden;
         button.setAttribute('aria-expanded', String(!panel.hidden));
-        if (panel.hidden || panel.dataset.typeset || panel.id === 'citation') return;
+        if (panel.hidden || panel.id === 'citation') return;
+        if (panel.dataset.typeset) return updateLessonFocus();
         const math = await mathReady;
         if (!math || panel.hidden || panel.dataset.typeset) return;
         panel.dataset.typeset = 'true';
         try {
             await math.typesetPromise([panel]);
-            for (const block of panel.querySelectorAll('.math-scroll')) {
-                if (block.scrollWidth > block.clientWidth) block.tabIndex = 0;
-            }
+            updateLessonFocus();
         } catch {
             // The original TeX is also available as text.
             delete panel.dataset.typeset;

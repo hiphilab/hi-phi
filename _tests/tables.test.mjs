@@ -54,13 +54,13 @@ test('the exact weight list, original partial notation and indexed Python agree'
     const r = solve('-2,-1,0,1,2', 1);
     assert.equal(weights(r), '1/12,-2/3,0,2/3,-1/12');
     assert.equal(equation(r), '\\frac{\\partial^{(1)}f}{\\partial x^{(1)}}\\approx\\frac{1f(x-2h)-8f(x-1h)+0f(x+0h)+8f(x+1h)-1f(x+2h)}{12h^{1}}');
-    assert.equal(python(r), 'f_x = (f[i-2] - 8*f[i-1] + 8*f[i+1] - f[i+2]) / (12*h)');
+    assert.equal(python(r), 'f_x = (1.0*f[i-2] - 8.0*f[i-1] + 8.0*f[i+1] - f[i+2]) / (12.0*h)');
 });
 
 test('fractional Python and sample comments follow input order', () => {
     const r = solve('1/3,0,-1/3', 1);
     assert.equal(weights(r), '3/2,0,-3/2');
-    assert.equal(python(r), '# samples = [f(x+1/3*h), f(x), f(x-1/3*h)]\nf_x = (3*samples[0] - 3*samples[2]) / (2*h)');
+    assert.equal(python(r), '# samples = [f(x+1/3*h), f(x), f(x-1/3*h)]\nf_x = (3.0*samples[0] - 3.0*samples[2]) / (2.0*h)');
     assert.match(equation(r), /\\frac\{1\}\{3\}h/);
 });
 

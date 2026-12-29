@@ -91,10 +91,17 @@ Start the site as above and open [the local calculator](http://localhost:4000/ca
 Serve the generated site over HTTP so that the browser can load the JavaScript
 modules and the calculation worker. No external math service is needed.
 
-The input order determines the order of the dimensionless weights. A repeated
-location contributes only its first occurrence. The equation and Python
-expression apply the remaining factor of 1/h^d. Old results are invalidated
-as soon as either field changes.
+The calculator shows dimensionless weights in input order and keeps only the
+first occurrence of each location. Select the Weights heading to switch to
+Python, MATLAB, Julia or C++ code. The Copy button follows that selection.
+Editing either input clears stale results and preserves the selected format.
+
+The equation and all four code formats include the factor of 1/h^d. Integer
+stencils index the array f relative to i. For fractional stencils, supply the
+samples in the order shown in the generated comment. Python and C++ start at
+index 0, MATLAB and Julia at 1. The code promotes integer data before arithmetic
+to avoid unsigned wraparound or saturation. The calculator computes exact
+weights, while evaluating a snippet can still introduce floating-point rounding.
 
 - `calculator.html` and the two calculator includes hold the UI and derivation.
 - `assets/calculator/solver.mjs` reads exact decimal and rational input, clears
@@ -118,5 +125,7 @@ node --test _tests/*.test.mjs
 ```
 
 The tests cover exact polynomial identities, independent reference values,
-input edge cases, formatted outputs and published coefficient tables.
+input edge cases, formatted outputs and published coefficient tables. Runtime
+checks for unsigned inputs use Python 3 with NumPy and a C++17 compiler
+when available. Set CXX to select a compiler.
 The tests are excluded from the generated site by their underscore directory.

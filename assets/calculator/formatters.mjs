@@ -59,7 +59,10 @@ export function python({numerators, denominator, offsets, order}) {
     const name = resultName(order);
     const description = indexed ? '' : '# samples = [' + offsets.map(location).join(', ') + ']\n';
     const large = [denominator, ...numerators].some(n => magnitude(n) >= 10n ** 300n);
-    const exact = large ? 'from fractions import Fraction\n' : '';
+    // Fraction can retain a NumPy integer as its numerator. Convert fixed-width
+    // integers to Python ints before the exact path does any arithmetic.
+    const exact = large ? 'from fractions import Fraction\nfrom numbers import Integral\n\n' +
+        'def as_fraction(value):\n    return Fraction(int(value) if isinstance(value, Integral) else value)\n\n' : '';
     const terms = [];
     for (let i = 0; i < offsets.length; ++i) {
         const n = numerators[i];
@@ -68,13 +71,16 @@ export function python({numerators, denominator, offsets, order}) {
         const index = offset === '0' ? '' : (offset.startsWith('-') ? '' : '+') + offset;
         const value = indexed ? 'f[i' + index + ']' : 'samples[' + i + ']';
         const sign = terms.length ? (n < 0n ? ' - ' : ' + ') : (n < 0n ? '-' : '');
-        // Avoid converting very large integers to floats in the generated code.
-        const factor = magnitude(n) === 1n ? '' : literal(magnitude(n)) + '*';
-        terms.push(sign + factor + (large ? 'Fraction(' + value + ')' : value));
+        // A floating coefficient promotes integer arrays before subtraction,
+        // negation or multiplication, without copying the whole array.
+        const unit = magnitude(n) === 1n;
+        const factor = unit && (large || terms.length) ? '' :
+            literal(magnitude(n)) + (large ? '*' : '.0*');
+        terms.push(sign + factor + (large ? 'as_fraction(' + value + ')' : value));
     }
     const divisors = [];
-    if (denominator !== 1n) divisors.push(literal(denominator));
-    const h = large ? 'Fraction(h)' : 'h';
+    if (denominator !== 1n) divisors.push(literal(denominator) + (large ? '' : '.0'));
+    const h = large ? 'as_fraction(h)' : order > 1 ? 'float(h)' : 'h';
     if (order) divisors.push(order === 1 ? h : h + '**' + order);
     const divisor = divisors.length > 1 ? '(' + divisors.join('*') + ')' : divisors[0];
     return description + exact + name + ' = (' + terms.join('') + ')' + (divisor ? ' / ' + divisor : '');
@@ -129,7 +135,10 @@ function code({numerators, denominator, offsets, order}, lang) {
     const extended = large && ratios.some(r => r && (!Number.isFinite(Number(r)) || Number(r) === 0));
     let type = 'double';
     let number = n => String(n) + (isCpp ? '.0' : '');
-    let convert = x => x;
+    // MATLAB arithmetic with one integer operand can saturate even if
+    // the other is a double. Convert samples individually before weighting.
+    let convert = isCpp ? x => x : lang === 'matlab' ?
+        x => 'double(' + x + ')' : x => 'float(' + x + ')';
     if (extended) {
         if (isCpp) {
             header += '// Requires <boost/multiprecision/cpp_dec_float.hpp>\n' +
@@ -155,8 +164,9 @@ function code({numerators, denominator, offsets, order}, lang) {
         if (!n) continue;
         const sample = convert(sampleReference(offsets[j], j, indexed, syntax));
         const first = expression === prefix;
-        // Promote before unary minus or division, even for integer C++ inputs.
-        const promote = isCpp && !extended && first && (n < 0n || (order === 1 && denominator === 1n));
+        // The first C++ term must already be floating when two unit-weight
+        // unsigned samples are subtracted, in either stencil order.
+        const promote = isCpp && !extended && first;
         const factor = large && !extended ? ratios[j] :
             magnitude(n) === 1n && !promote ? '' : number(magnitude(n));
         const term = factor ? factor + ' * ' + sample : sample;
@@ -179,7 +189,7 @@ function code({numerators, denominator, offsets, order}, lang) {
     if (order === 1) divisors.push(h);
     if (order > 1) {
         if (!isCpp) divisors.push(h + '^' + order);
-        else if (order === 2) divisors.push(h, h);
+        else if (order === 2) divisors.push(extended || divisors.length ? h : 'static_cast<double>(h)', h);
         else {
             if (!extended) header += '// Requires <cmath>\n';
             divisors.push((extended ? 'boost::multiprecision' : 'std') + '::pow(' + h + ', ' + order + ')');

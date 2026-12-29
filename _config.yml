@@ -10,3 +10,6 @@ exclude:
   - Gemfile.lock
   - README.md
   - vendor
+  - bin
+  - Open Terminal Here.command
+  - View Local Site.command
