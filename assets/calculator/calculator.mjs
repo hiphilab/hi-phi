@@ -4,6 +4,11 @@ const order = byId('order');
 const results = byId('results');
 const status = byId('status');
 const equation = byId('stencil');
+const picker = byId('output-format');
+const menu = byId('output-options');
+const formats = [...menu.querySelectorAll('button')];
+let format = menu.querySelector('[aria-checked=true]');
+const output = byId('output');
 const narrow = matchMedia('(max-width: 740px)');
 let current;
 let pending;
@@ -86,7 +91,67 @@ function fail(message, field) {
     }
 }
 
+function showOutput() {
+    const label = format.textContent;
+    byId('output-label').textContent = label;
+    byId('copy-output').textContent = 'Copy ' + label.replace(/ Code$/, '');
+    output.textContent = current?.outputs[format.value] ?? '';
+    output.parentElement.scrollTop = 0;
+}
+
+function closeMenu() {
+    menu.hidden = true;
+    picker.setAttribute('aria-expanded', 'false');
+}
+
+function openMenu(item) {
+    menu.hidden = false;
+    picker.setAttribute('aria-expanded', 'true');
+    const {top, bottom} = picker.getBoundingClientRect();
+    const below = window.innerHeight - bottom;
+    menu.classList.toggle('above', below < menu.offsetHeight + 8 && top > below);
+    item.focus({preventScroll: true});
+}
+
+picker.addEventListener('click', () => menu.hidden ? openMenu(format) : closeMenu());
+picker.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    event.preventDefault();
+    openMenu(event.key === 'ArrowDown' ? formats[0] : formats.at(-1));
+});
+menu.addEventListener('keydown', event => {
+    const index = formats.indexOf(event.target);
+    const count = formats.length;
+    switch (event.key) {
+        case 'Escape': closeMenu(); picker.focus(); break;
+        case 'ArrowDown': formats[(index + 1) % count].focus(); break;
+        case 'ArrowUp': formats[(index + count - 1) % count].focus(); break;
+        case 'Home': formats[0].focus(); break;
+        case 'End': formats.at(-1).focus(); break;
+        case 'Tab': closeMenu(); picker.focus(); return;
+        default: return;
+    }
+    event.preventDefault();
+});
+for (const option of formats) {
+    option.addEventListener('click', () => {
+        format.setAttribute('aria-checked', 'false');
+        format = option;
+        format.setAttribute('aria-checked', 'true');
+        closeMenu();
+        resetCopy();
+        showOutput();
+        picker.focus({preventScroll: true});
+    });
+}
+for (const event of ['pointerdown', 'focusin']) {
+    document.addEventListener(event, ({target}) => {
+        if (!menu.hidden && !picker.contains(target) && !menu.contains(target)) closeMenu();
+    });
+}
+
 function calculate(delay = 0) {
+    closeMenu();
     const version = ++revision;
     ++renderId;
     clearTimeout(pending);
@@ -98,9 +163,10 @@ function calculate(delay = 0) {
     }
     status.className = '';
     status.textContent = '';
-    byId('manual-copy').hidden = true;
+    resetCopy();
     results.setAttribute('aria-busy', 'true');
-    for (const box of [equation, byId('weights'), byId('python')]) box.replaceChildren();
+    equation.replaceChildren();
+    output.replaceChildren();
     const request = {points: points.value, order: order.value};
     pending = setTimeout(() => {
         const unavailable = () => {
@@ -134,8 +200,7 @@ function calculate(delay = 0) {
             }
             results.hidden = false;
             results.removeAttribute('aria-busy');
-            byId('weights').textContent = data.exact;
-            byId('python').textContent = data.python;
+            showOutput();
             renderEquation();
             status.className = 'visually-hidden';
             status.textContent = 'Updated for ' + data.offsets.length + ' points and derivative order ' + data.order + '.';
@@ -178,23 +243,37 @@ for (const button of disclosures) {
     });
 }
 
+// A pending clipboard write or feedback timer must not relabel a new format.
+let copyRevision = 0;
+let restoreCopy;
+function resetCopy() {
+    ++copyRevision;
+    restoreCopy?.();
+    restoreCopy = undefined;
+    byId('manual-copy').hidden = true;
+    byId('copy-status').textContent = '';
+}
+
 for (const button of document.querySelectorAll('[data-copy]')) {
-    const label = button.textContent;
-    let reset;
     button.addEventListener('click', async () => {
+        resetCopy();
+        const version = copyRevision;
+        const label = button.textContent;
         const key = button.dataset.copy;
         const text = key === 'latex' ? current?.latex : byId(key).textContent;
         if (!text) return;
         try {
             await navigator.clipboard.writeText(text);
+            if (version !== copyRevision) return;
             button.textContent = 'Copied!';
             byId('copy-status').textContent = label.slice(5) + ' copied to clipboard.';
-            clearTimeout(reset);
-            reset = setTimeout(() => {
+            const timer = setTimeout(resetCopy, 1600);
+            restoreCopy = () => {
+                clearTimeout(timer);
                 button.textContent = label;
-                byId('copy-status').textContent = '';
-            }, 1600);
+            };
         } catch {
+            if (version !== copyRevision) return;
             const manualCopy = byId('manual-copy');
             button.closest('.output-header').after(manualCopy);
             manualCopy.hidden = false;

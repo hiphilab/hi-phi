@@ -35,15 +35,28 @@ nav_active: calculator
         </div>
         <div id="stencil" class="math-scroll" tabindex="0" role="region" aria-label="Finite difference equation"></div>
         <div class="output-header">
-            <h2>Weights</h2>
-            <button type="button" data-copy="weights">Copy Weights</button>
+            <div class="output-picker">
+                <h2>
+                    <button type="button" id="output-format" aria-haspopup="menu"
+                            aria-expanded="false" aria-controls="output-options">
+                        <span id="output-label">Weights</span>
+                        <svg width="13" height="8" viewBox="0 0 13 8" aria-hidden="true">
+                            <path d="m1.5 1.5 5 5 5-5" fill="none" stroke="currentColor"
+                                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </h2>
+                <div id="output-options" role="menu" aria-label="Output format" hidden>
+                    <button type="button" role="menuitemradio" tabindex="-1" aria-checked="true" value="weights">Weights</button>
+                    <button type="button" role="menuitemradio" tabindex="-1" aria-checked="false" value="python">Python Code</button>
+                    <button type="button" role="menuitemradio" tabindex="-1" aria-checked="false" value="matlab">MATLAB Code</button>
+                    <button type="button" role="menuitemradio" tabindex="-1" aria-checked="false" value="julia">Julia Code</button>
+                    <button type="button" role="menuitemradio" tabindex="-1" aria-checked="false" value="cpp">C++ Code</button>
+                </div>
+            </div>
+            <button type="button" data-copy="output" id="copy-output">Copy Weights</button>
         </div>
-        <pre tabindex="0"><code id="weights"></code></pre>
-        <div class="output-header">
-            <h2>Python Code</h2>
-            <button type="button" data-copy="python">Copy Python</button>
-        </div>
-        <pre tabindex="0"><code id="python"></code></pre>
+        <pre tabindex="0" aria-labelledby="output-label"><code id="output"></code></pre>
     </section>
     <section class="disclosure">
         <button class="custom-button" type="button" aria-expanded="false" aria-controls="derivation">How does it work?</button>
