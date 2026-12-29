@@ -1,22 +1,16 @@
-/* Keep the calculator independent of the lab's generic centered content styles. */
+/* Inherit the same body, paragraph and title typography as the lab pages. */
 .calculator {
     --tulip: #FF9E1B;
     --navy: #13294B;
-    --muted: #515961;
     max-width: 1080px;
-    padding: 1.65rem 1.5rem 3rem;
-    color: var(--muted);
-    font-family: Roboto, sans-serif;
+    padding: 20px 1.5rem 3rem;
 }
 .calculator h1 {
+    text-align: center;
     color: var(--tulip);
-    font-size: clamp(1.9rem, 3vw, 2.5rem);
-    font-weight: 700;
-    letter-spacing: -.015em;
-    text-wrap: balance;
-    margin: 0 0 1rem;
-    -webkit-text-stroke: .45px #a25b00;
+    margin-bottom: 1rem;
 }
+.calculator .custom-button:not(.is-next) { animation: none; }
 .calculator .custom-button::after {
     content: "";
     display: inline-block;
@@ -32,22 +26,25 @@
     margin-bottom: -.06em;
 }
 .calculator .custom-button:is(:hover,:focus-visible) { animation-play-state: paused; }
-.calculator .lesson { margin-top: 1.5rem; color: #242c35; }
-.calculator .lesson p, .calculator .lesson a { font-size: 1.05rem; }
+.calculator .lesson { margin-top: 1.5rem; }
 .calculator .disclosure { margin-top: 1.3rem; }
 .calculator label, .calculator h2 {
     display: block;
-    font-size: 1.19rem;
-    font-weight: 500;
+    font-size: 1.125rem;
+    font-weight: 700;
     line-height: 1.3;
     margin: 0;
+}
+.calculator .examples > span { font-weight: 700; }
+@media (min-width: 992px) {
+    .calculator label, .calculator h2, .calculator .custom-button { font-size: 1.25rem; }
 }
 .calculator .fields { margin: 1.6rem 0 1.2rem; }
 .calculator .fields label { margin-bottom: .45rem; }
 .calculator .form-control, .calculator pre {
     font-size: 1rem;
     padding: .55rem .85rem;
-    color: #242b32;
+    color: inherit;
     border: 1.5px solid var(--tulip);
     border-radius: .32rem;
 }
@@ -143,9 +140,8 @@
 .calculator #manual-copy { margin: 1.3rem 0; }
 .calculator #copy-text { min-height: 7rem; }
 @media (max-width: 575px) {
-    .calculator { padding: 1.4rem 1.1rem 2.5rem; }
+    .calculator { padding: 20px 1.1rem 2.5rem; }
     .calculator .output-header { column-gap: .55rem; }
-    .calculator .output-header h2, .calculator label { font-size: 1.07rem; }
     .calculator .examples { gap: 0 .9rem; }
     .calculator button[data-copy] { font-size: .88rem; }
     .calculator .format button { padding: .2rem .42rem; }

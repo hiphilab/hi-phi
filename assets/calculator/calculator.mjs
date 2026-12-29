@@ -167,9 +167,19 @@ for (const id of ['exact', 'decimal']) {
     });
 }
 
-for (const button of document.querySelectorAll('.calculator [aria-controls]')) {
+// Only the first unopened section in reading order gets the lab's animation.
+// Closing a section never puts it back in the sequence.
+const disclosures = document.querySelectorAll('.calculator .custom-button[aria-controls]');
+const unopened = new Set(disclosures);
+function highlightNext() {
+    const [next] = unopened;
+    for (const button of disclosures) button.classList.toggle('is-next', button === next);
+}
+highlightNext();
+for (const button of disclosures) {
     const panel = byId(button.getAttribute('aria-controls'));
     button.addEventListener('click', async () => {
+        if (unopened.delete(button)) highlightNext();
         panel.hidden = !panel.hidden;
         button.setAttribute('aria-expanded', String(!panel.hidden));
         if (panel.hidden || panel.dataset.typeset || panel.id === 'citation') return;
