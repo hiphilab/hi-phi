@@ -13,14 +13,29 @@
                         {% if item.submenu %}
                         {% assign children = site.data.navigation[item.submenu] %}
                         {% assign child_ids = children | map: 'id' %}
-                        <button class="nav-link dropdown-toggle{% if child_ids contains page.nav_active %} active{% endif %}" type="button" id="nav-{{ item.id }}" data-bs-toggle="dropdown" aria-expanded="false">
+                        <button class="nav-link resource-toggle{% if child_ids contains page.nav_active %} active{% endif %}" type="button" id="nav-{{ item.id }}" data-bs-toggle="dropdown" aria-expanded="false" aria-controls="{{ item.id }}-bar">
                             {{ item.label }}
+                            <svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="m1.5 1.75 4.5 4.5 4.5-4.5"/>
+                            </svg>
                         </button>
-                        <ul class="dropdown-menu dropdown-menu-lg-end" aria-labelledby="nav-{{ item.id }}">
-                            {% for child in children %}
-                            <li><a class="dropdown-item{% if page.nav_active == child.id %} active{% endif %}"{% if page.nav_active == child.id %} aria-current="page"{% endif %} href="{{ child.url | relative_url }}">{{ child.label }}</a></li>
-                            {% endfor %}
-                        </ul>
+                        <div class="dropdown-menu resource-bar" id="{{ item.id }}-bar" aria-labelledby="nav-{{ item.id }}">
+                            <ul class="container list-unstyled mb-0">
+                                {% for child in children %}
+                                <li class="me-lg-1 me-xl-3">
+                                    <a class="dropdown-item"{% if page.nav_active == child.id %} aria-current="page"{% endif %} href="{{ child.url | relative_url }}">
+                                        {% if child.id == 'calculator' %}
+                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <rect x="4.25" y="2" width="15.5" height="20" rx="2.5"/>
+                                            <path d="M8 6.7h8M8 11h.1m3.9 0h.1m3.9 0h.1M8 14.6h.1m3.9 0h.1m3.9 0v3.6M8 18.2h.1m3.9 0h.1"/>
+                                        </svg>
+                                        {% endif %}
+                                        {{ child.label }}
+                                    </a>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
                         {% else %}
                         <a class="nav-link{% if page.nav_active == item.id %} active{% endif %}"{% if page.nav_active == item.id %} aria-current="page"{% endif %} href="{{ item.url | relative_url }}">{{ item.label }}</a>
                         {% endif %}
