@@ -23,7 +23,7 @@ abort "Duplicate sitemap locations" unless urls.uniq == urls
 home = Nokogiri::HTML(site.join("index.html").read)
 menu = home.css("nav a[href]").filter_map do |link|
   url = URI.join(origin, link["href"]).to_s
-  url.sub(%r{/index\.html\z}, "/") if url.start_with?("#{origin}/")
+  url if url.start_with?("#{origin}/")
 end
 required = menu | ["#{origin}/", "#{origin}/calculator.html"]
 missing = required - urls
@@ -39,8 +39,21 @@ urls.each do |url|
   path += "index.html" if path.end_with?("/")
   file = site.join(path.delete_prefix("/"))
   abort "Missing page for #{url}" unless file.file?
-  canonical = Nokogiri::HTML(file.read).at_css('link[rel="canonical"]')
-  abort "Conflicting canonical for #{url}" if canonical && canonical["href"] != url
 end
 
-puts "Verified robots.txt and #{urls.length} unique sitemap URLs in #{site}"
+# Off-menu pages share the same head and must also identify their preferred URL.
+pages = site.glob("**/*.html")
+pages.each do |file|
+  path = file.relative_path_from(site).to_s
+  url = "#{origin}/#{path}".sub(%r{/index\.html\z}, "/")
+  page = Nokogiri::HTML5(file.read)
+  canonicals = page.css('head link[rel="canonical"]').map { |link| link["href"] }
+  abort "Expected exactly one canonical for #{url}, got #{canonicals.inspect}" unless canonicals == [url]
+
+  page.css("nav a").each do |link|
+    next unless link.text.strip == "HOME" || link.classes.include?("navbar-brand")
+    abort "Incorrect home link on #{path}" unless link["href"] == "/"
+  end
+end
+
+puts "Verified robots.txt, #{urls.length} sitemap URLs and #{pages.length} canonical pages in #{site}"

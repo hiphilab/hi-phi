@@ -1,7 +1,7 @@
 ---
 layout: default
 title: High-Performance Human Interfacing Lab
-permalink: /index.html
+permalink: /
 body_class: home-page d-flex flex-column min-vh-100
 nav_active: home
 og:

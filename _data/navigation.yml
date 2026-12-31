@@ -1,7 +1,7 @@
 main:
   - id: home
     label: "HOME"
-    url: "index.html"
+    url: "/"
   - id: projects
     label: "PROJECTS"
     url: "projects.html"
@@ -27,7 +27,7 @@ resources:
 legacy_news:
   - id: home
     label: "HOME"
-    url: "index.html"
+    url: "/"
   - id: projects
     label: "PROJECTS"
     url: "projects.html"
@@ -47,7 +47,7 @@ legacy_news:
 legacy_culture:
   - id: home
     label: "HOME"
-    url: "index.html"
+    url: "/"
   - id: research
     label: "RESEARCH"
     url: "projects.html"
